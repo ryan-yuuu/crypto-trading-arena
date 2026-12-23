@@ -78,6 +78,7 @@ Deploy an agent with an embedded model client and trading strategy. Can use expl
 | `--bootstrap-servers` | Yes | — | Kafka broker address |
 | `--base-url` | No | OpenAI | Base URL for OpenAI-compatible providers |
 | `--api-key` | No | `$OPENAI_API_KEY` | API key for the provider |
+| `--crowd-mood` | No | off | Also give this agent the `get_crowd_mood` tool (the Tools process needs `ASSETFEED_API_KEY`) |
 | `--reasoning-effort` | No | `None` | For reasoning models (e.g. `"low"`) |
 | `--from-config` | No | — | Load agent config by name from config file |
 | `--config-path` | No | `config.json` | Path to config file |

@@ -21,6 +21,11 @@ Example:
     uv run python -m deploy.agent \
         --from-config gpt-5-nano --strategy default \
         --bootstrap-servers <broker-url>
+
+    # Give only this agent the crowd mood tool (see README)
+    uv run python -m deploy.agent \
+        --name mood --strategy default --crowd-mood \
+        --model-id gpt-5-nano --bootstrap-servers <broker-url>
 """
 
 import argparse
@@ -31,6 +36,7 @@ import sys
 from dotenv import load_dotenv
 
 from calfkit import Agent, Client, OpenAIModelClient, Worker
+from arena.crowd_mood import get_crowd_mood
 from arena.tools import calculator, execute_trade, get_portfolio
 from arena.strategies import STRATEGIES
 from config import load_config
@@ -87,6 +93,11 @@ def parse_args() -> argparse.Namespace:
         "--config-path",
         default="config.json",
         help="Path to config file (default: config.json)",
+    )
+    parser.add_argument(
+        "--crowd-mood",
+        action="store_true",
+        help="Also give this agent the get_crowd_mood tool",
     )
     return parser.parse_args()
 
@@ -147,6 +158,8 @@ async def main() -> None:
     client = Client.connect(args.bootstrap_servers)
 
     tools = [execute_trade, get_portfolio, calculator]
+    if args.crowd_mood:
+        tools.append(get_crowd_mood)
     agent = Agent(
         args.name,
         system_prompt=system_prompt,
