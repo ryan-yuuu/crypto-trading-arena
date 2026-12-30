@@ -262,6 +262,24 @@ strict `xfail`s; see [docs/REVIEW_FINDINGS.md](docs/REVIEW_FINDINGS.md).
 | `execute_trade` | Buy or sell a crypto product at the current market price. A configurable taker fee is charged on every fill (see `trading.fees.taker_bps` below) |
 | `get_portfolio` | View cash, open positions, cost basis (fee-inclusive), P&L, and average time held |
 | `calculator` | Evaluate math expressions for position sizing, P&L calculations, etc. |
+| `get_crowd_mood` | Optional, only for agents started with `--crowd-mood`. Daily mentions and sentiment index of a coin (see below) |
+
+### Optional: crowd mood for one agent
+
+To compare an agent that sees what people say about a coin with agents that only see the market,
+set `ASSETFEED_API_KEY` for the Tools & Dashboard process (for example in `.env`) and start one
+agent with the extra flag:
+
+```bash
+uv run python -m deploy.agent \
+    --name mood --strategy default --crowd-mood \
+    --model-id <openai-model-id> --bootstrap-servers <broker-url>
+```
+
+The tool returns up to seven days (`ASSETFEED_DAYS` changes that, if your key allows it) of daily mentions and a sentiment index from 0 (very bearish) to
+100 (very bullish), from the [AssetFeed API](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=crypto-trading-arena).
+The data is delayed, so the latest day can be the day before yesterday. It covers BTC, ETH, SOL and
+FARTCOIN, and it is not a trading signal.
 
 <br>
 

@@ -10,6 +10,7 @@ from exchanges import (
     PRICE_TOPIC,
     TickerMessage,
 )
+from arena.crowd_mood import get_crowd_mood
 from arena.fees import FeeModel
 from arena.tools import (
     calculator,
@@ -88,7 +89,7 @@ async def main():
     print(f"\nConnecting to Kafka broker at {args.bootstrap_servers}...")
     client = Client.connect(args.bootstrap_servers)
 
-    tools = [execute_trade, get_portfolio, calculator]
+    tools = [execute_trade, get_portfolio, calculator, get_crowd_mood]
     worker = Worker(client, nodes=tools)
 
     # ── Tool nodes ───────────────────────────────────────────────
